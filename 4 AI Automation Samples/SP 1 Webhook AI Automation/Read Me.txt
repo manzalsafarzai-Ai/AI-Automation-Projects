@@ -1,0 +1,42 @@
+SP 1 Description
+This Sample 1 demonstrates a webhook-based AI system that acts as an API endpoint for processing user input and returning AI-generated responses.
+
+## Features
+- Webhook API integration
+- Supports GET and POST requests
+- Real-time AI responses
+- JSON input and output handling
+
+## Workflow
+External request ? Webhook ? AI processing ? JSON response
+
+## Tools Used
+- n8n
+- OpenAI API
+- Webhook (REST API)
+
+## How It Works
+The system receives a topic via webhook request and generates a response using AI.
+
+### GET Request Example
+https://manzal.app.n8n.cloud/webhook/ai-content?topic=AI
+
+
+And for POST Request Example
+{
+  "topic": "AI in education"
+}
+
+## Output Example
+{
+  "topic": "AI",
+  "response": "AI is transforming industries.................."
+}
+
+## Files Included
+- JSON workflow file
+- Screenshots
+- Demo video
+
+## Author
+Manzal Safar zia

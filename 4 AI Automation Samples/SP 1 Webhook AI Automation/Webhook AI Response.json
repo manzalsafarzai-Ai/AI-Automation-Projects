@@ -1,0 +1,160 @@
+{
+  "name": "Webhook AI Response",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "topic",
+              "value": "={{ $json.query.topic }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "910e7339-d480-4e54-be23-3dd18904fabe",
+      "name": "Extract Topic",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "path": "ai-content",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "5e236d00-d0fd-4598-a00a-ece70cd9fdd3",
+      "name": "My Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        64,
+        560
+      ],
+      "webhookId": "141cd9e5-a149-40da-ba8d-59aabe012e1e"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate a brief, informative response about: {{ $json.topic }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant that provides clear, concise, and informative responses about any topic requested."
+        }
+      },
+      "id": "ecd91a6c-a39f-4848-b189-ecb845770046",
+      "name": "Generating Content",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        736,
+        272
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "1cc50ef1-4ea3-4dfa-b10c-de4dcd7f8e71",
+      "name": "ChatGpt",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        768,
+        528
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "oIfmHPbrsyPgOR3l",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"topic\": $(\"Extract Topic\").item.json.topic, \"response\": $json.output } }}",
+        "options": {}
+      },
+      "id": "32d71a84-be20-47db-97b3-0082757ef7aa",
+      "name": "Reply to  Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1040,
+        384
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Extract Topic": {
+      "main": [
+        [
+          {
+            "node": "Generating Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "My Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Topic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generating Content": {
+      "main": [
+        [
+          {
+            "node": "Reply to  Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ChatGpt": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generating Content",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2a1fdaf5-ea00-4dad-bdc9-36af18bbcab0",
+  "meta": {
+    "instanceId": "8e91780976b529522187bdcb0675c867c4e32fd0cd032e4781312ecda531f93f"
+  },
+  "id": "q71QVC56rXAR5tgj",
+  "tags": []
+}

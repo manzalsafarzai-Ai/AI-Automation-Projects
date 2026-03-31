@@ -1,0 +1,35 @@
+SP 3 Description
+This Sample generates daily news summaries using AI based on a selected topic.
+
+## Features
+- AI-generated news summaries
+- Structured output (headline, key points, conclusion)
+- Simple automation workflow
+
+## Workflow
+Topic input ? AI processing ? News report output
+
+## Tools Used
+- n8n
+- OpenAI API
+
+## How It Works
+The user provides a topic and the system generates a daily news summary using AI.
+
+## Example Output
+Headline: AI Trends in 2026  
+Key Points:
+- Growth in AI tools
+- Increased adoption
+- Automation expansion  
+
+Conclusion:
+AI continues to evolve rapidly...
+
+## Files Included
+- JSON workflow file
+- Screenshots
+- Demo video
+
+## Author
+Manzal Safar zai

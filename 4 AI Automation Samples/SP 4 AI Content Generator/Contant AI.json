@@ -1,0 +1,133 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c91a8b9f-a1f6-43e1-ba09-3762b9f03094",
+              "name": "Result",
+              "value": "=Title: Top Insights About {{$json.topic}}  Description: This content explores {{$json.topic}} and explains its importance, benefits, and real-world usage.  Tags:\n{{$json.topic.split(\" \").filter(word => ![\"for\",\"the\",\"and\",\"of\",\"a\",\"in\",\"on\",\"to\"].includes(word.toLowerCase())).join(\", \")}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        -144
+      ],
+      "id": "48c5dc79-23a9-49b4-966f-cc3b458da1c4",
+      "name": "Result"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bff6a2c3-5f7b-4d57-be05-1fd1cab4bae7",
+              "name": "topic",
+              "value": "AI TOP",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        -368
+      ],
+      "id": "2fc610cf-922c-4d35-a11b-36cc336dd919",
+      "name": "Enter topic"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -192
+      ],
+      "id": "d22e607f-fcfb-433e-a957-aa45360dfcfa",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "Result",
+        "options": {
+          "fileName": "={{ $(\"Enter topic\").item.json.topic }}_result.txt"
+        }
+      },
+      "id": "fb25dd3d-f6e8-4168-bb10-f79d0bc72442",
+      "name": "Convert to Text File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        -288
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Enter topic": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Enter topic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result": {
+      "main": [
+        [
+          {
+            "node": "Convert to Text File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to Text File": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a7a982e7-4518-457e-9726-6a5c9c7afd26",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8e91780976b529522187bdcb0675c867c4e32fd0cd032e4781312ecda531f93f"
+  },
+  "id": "n2cWolcaPglzumTR",
+  "tags": []
+}

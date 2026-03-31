@@ -1,0 +1,212 @@
+{
+  "name": "Telegram BOT",
+  "nodes": [
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.responseText }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "3295de7a-b27f-4517-8ca9-2fdad3a6a871",
+      "name": "Send Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1248,
+        240
+      ],
+      "webhookId": "3410d853-ba68-41df-b3c8-8a3fc01ffa11",
+      "credentials": {
+        "telegramApi": {
+          "id": "npStUux7BGsSNRKM",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "chatId",
+              "value": "={{ $json.message.chat.id }}",
+              "type": "number"
+            },
+            {
+              "id": "2",
+              "name": "userMessage",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "userName",
+              "value": "={{ $json.message.from.first_name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5ae0c3ba-76ca-4a01-824a-29a605cb7e48",
+      "name": "My Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "c8d05848-b162-451c-84b0-d3e846cb7359",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        304
+      ],
+      "webhookId": "e64e5b18-379f-4238-b29d-307d7e844093",
+      "credentials": {
+        "telegramApi": {
+          "id": "npStUux7BGsSNRKM",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are a helpful and friendly assistant. Keep your responses concise and helpful."
+            },
+            {
+              "content": "={{ $json.userMessage }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "17551c99-694f-47b9-bde8-a01fb70c4bbf",
+      "name": " AI Reply",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        688,
+        352
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "oIfmHPbrsyPgOR3l",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "chatId",
+              "value": "={{ $(\"My Message\").item.json.chatId }}",
+              "type": "number"
+            },
+            {
+              "id": "2",
+              "name": "responseText",
+              "value": "={{ $json.output[0].content[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d13a6bf5-b3d4-45c9-9c4f-adf6d3d51b13",
+      "name": "Format Reply",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        304
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "My Message": {
+      "main": [
+        [
+          {
+            "node": " AI Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram": {
+      "main": [
+        [
+          {
+            "node": "My Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " AI Reply": {
+      "main": [
+        [
+          {
+            "node": "Format Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Reply": {
+      "main": [
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "49d87ee4-8d3f-45e8-81a4-6f181b6ce078",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8e91780976b529522187bdcb0675c867c4e32fd0cd032e4781312ecda531f93f"
+  },
+  "id": "tIL4vapkyIykj2jc",
+  "tags": []
+}

@@ -1,0 +1,31 @@
+SP 4 Description
+This Sample generates SEO-friendly content using AI. It takes a topic as input and produces a title, description and tags automatically.
+
+## Features
+- AI-generated title
+- SEO description
+- Relevant tags
+- Simple automation workflow
+
+## Workflow
+User input ? AI processing ? Structured output
+
+## Tools Used
+- n8n
+- OpenAI API
+
+## How It Works
+The user enters a topic, and the system uses AI to generate structured content.
+
+## Example Output
+Title: Best AI Tools for Students  
+Description: This content explores AI tools for students...  
+Tags: AI, students, productivity  
+
+## Files Included
+- JSON workflow file
+- Screenshots
+- Demo video
+
+## Author
+Manzal

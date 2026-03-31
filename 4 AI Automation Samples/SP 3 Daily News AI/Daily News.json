@@ -1,0 +1,134 @@
+{
+  "name": "AI-Powered Topic to News Summary Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "News Summary Generator",
+        "formDescription": "Enter a topic to generate a comprehensive news summary",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Topic",
+              "placeholder": "e.g., Artificial Intelligence, Climate Change, Space Exploration",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "086c9603-5b8b-4441-87cf-e92206c3aac7",
+      "name": "Topic Input Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        48,
+        160
+      ],
+      "webhookId": "737d2905-1b3f-4c88-b0ea-da69187a3abc"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.Topic }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a news research assistant. Your task is to research the given topic, find the most recent and relevant news articles, and create a comprehensive summary. Include key points, important developments, and credible sources."
+        }
+      },
+      "id": "53d928aa-9aff-42fe-99cb-bc1c983d4995",
+      "name": "News Research Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        544,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"title\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"A clear title for the news summary\"\n\t\t},\n\t\t\"summary\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"A comprehensive 2-3 paragraph summary of the latest news\"\n\t\t},\n\t\t\"key_points\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"string\"\n\t\t\t},\n\t\t\t\"description\": \"List of 5-7 key points or developments\"\n\t\t},\n\t\t\"sources\": {\n\t\t\t\"type\": \"array\",\n\t\t\t\"items\": {\n\t\t\t\t\"type\": \"string\"\n\t\t\t},\n\t\t\t\"description\": \"List of credible sources or URLs referenced\"\n\t\t},\n\t\t\"last_updated\": {\n\t\t\t\"type\": \"string\",\n\t\t\t\"description\": \"When this information was gathered\"\n\t\t}\n\t}\n}"
+      },
+      "id": "61dba4fe-c910-44e8-a191-9a20c4f530f0",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        448
+      ]
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "313db002-e978-4c55-9a34-608382d3e190",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        272,
+        512
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "UvNrhYUS5onPnBu5",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Topic Input Form": {
+      "main": [
+        [
+          {
+            "node": "News Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "News Research Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "News Research Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "9185e757-91f5-4f22-b333-0db6044bfab9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b15e02b703e9c91490295d97261b0338fc1a3517d8c037ac35e0d3c4272e2c0f"
+  },
+  "id": "UD0yZ4JaBlSOgeCg",
+  "tags": []
+}

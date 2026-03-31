@@ -1,0 +1,30 @@
+SP 2 Description
+This Sample is a Telegram bot that response to user messages using AI.
+
+## Features
+- Receives messages from Telegram
+- Generates AI responses
+- Sends replies automatically
+
+## Workflow
+Telegram message ? AI processing ? Reply sent to user
+
+## Tools Used
+- n8n
+- Telegram Bot API
+- OpenAI API
+
+## How It Works
+The user sends a message to the bot and the system generates a dynamic response using AI.
+
+## Example
+User: Hello  
+Bot: Hello! How can I assist you today?
+
+## Files Included
+- JSON workflow file
+- Screenshots
+- Demo video
+
+## Author
+Manzal
